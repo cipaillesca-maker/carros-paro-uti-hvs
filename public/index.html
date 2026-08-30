@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analizador de Indicaciones Medicas</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Analizador de Indicaciones Medicas</h1>
+      <p class="subtitle">
+        Autonomia del paciente &middot; Riesgo de caidas &middot; 14 necesidades de Virginia Henderson
+      </p>
+    </header>
+
+    <main class="container">
+      <section class="capture-card">
+        <div class="capture-actions">
+          <label class="btn btn-primary">
+            Tomar foto
+            <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+          </label>
+          <label class="btn btn-secondary">
+            Subir imagen
+            <input id="fileInput" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div id="previewWrap" class="preview-wrap" hidden>
+          <img id="previewImg" alt="Vista previa de la indicacion medica" />
+          <div class="preview-actions">
+            <button id="analyzeBtn" class="btn btn-primary">Analizar indicaciones</button>
+            <button id="clearBtn" class="btn btn-ghost">Quitar imagen</button>
+          </div>
+        </div>
+
+        <p id="statusMsg" class="status-msg" role="status"></p>
+      </section>
+
+      <section id="resultsSection" class="results-section" hidden>
+        <div id="invalidBanner" class="banner banner-warning" hidden></div>
+
+        <div id="summaryCard" class="summary-card" hidden>
+          <h2>Resumen general</h2>
+          <p id="summaryText"></p>
+          <div class="fall-risk-global">
+            <span>Riesgo de caidas global:</span>
+            <span id="globalFallRiskBadge" class="badge"></span>
+          </div>
+          <p id="globalFallRiskJustification" class="muted"></p>
+        </div>
+
+        <div id="indicationsList" class="indications-list"></div>
+      </section>
+
+      <footer class="disclaimer">
+        Esta herramienta es un apoyo clinico generado por IA y no reemplaza el juicio profesional
+        de enfermeria/medicina, la ficha tecnica del medicamento ni la valoracion directa del
+        paciente. Verifica siempre la informacion antes de actuar sobre ella.
+      </footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
